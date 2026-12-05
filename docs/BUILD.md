@@ -49,5 +49,5 @@ bash scripts/rom.sh               # → ../Nobunaga no Yabou 2 (Korean).3ds
 ## 배포 파일 만들기
 
 ```bash
-xdelta3 -e -0 -S none -B 536870912 -s "Nobunaga no Yabou 2 (Japan).3ds" "Nobunaga no Yabou 2 (Korean).3ds" NobunagaNoYabou2_3DS_KO_v1.0.xdelta
+xdelta3 -e -0 -S none -B 536870912 -s "Nobunaga no Yabou 2 (Japan).3ds" "Nobunaga no Yabou 2 (Korean).3ds" NobunagaNoYabou2_3DS_KO_v1.1.xdelta
 ```

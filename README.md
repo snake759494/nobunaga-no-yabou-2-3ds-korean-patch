@@ -8,13 +8,13 @@
 - **로고·영상:** 타이틀 로고와 오프닝 동영상은 원본을 가리지 않고 작은 한글 자막만 넣었습니다.
 - **한글 입력:** 신무장·신가보 이름을 한글로 입력할 수 있습니다.
 
-고유 문장 7,011개와 메뉴·시스템 문자열 약 2,500개를 모두 직접 번역했습니다. 현재 배포판은 **v1.0 (2026-12-05)**입니다.
+고유 문장 7,011개와 메뉴·시스템 문자열 약 2,500개를 모두 직접 번역했습니다. 현재 배포판은 **v1.1 (2026-12-05)**입니다.
 
 [패치 다운로드](https://github.com/snake759494/nobunaga-no-yabou-2-3ds-korean-patch/releases/latest) · [기술 설명](docs/TECHNICAL.md) · [재빌드](docs/BUILD.md) · [변경 기록](CHANGELOG.md) · [권리 안내](RIGHTS.md)
 
 ![타이틀](docs/images/01_title.png)
 
-릴리즈에 첨부한 파일은 한글패치 **NobunagaNoYabou2_3DS_KO_v1.0.xdelta** 하나입니다.
+릴리즈에 첨부한 파일은 한글패치 **NobunagaNoYabou2_3DS_KO_v1.1.xdelta** 하나입니다.
 
 저장소에는 제작 소스와 한국어 번역만 공개합니다. 다음 파일은 넣지 않았습니다.
 - 원본 `.3ds`와 패치를 적용한 `.3ds`
@@ -39,11 +39,11 @@ GitHub가 자동으로 만드는 Source code ZIP/TAR는 저장소 소스를 압�
 | **원본 MD5** | `99aa4e9e2d7881b3fa6b99bfc51505c9` |
 | 원본 크기 | 536,870,912 바이트 |
 | 원본 SHA-1 | `ace5136fd0dc175a116c3a285aa4c1669e4dab15` |
-| xdelta 파일 크기 | 6,794,052 바이트 |
-| xdelta SHA-256 | `6eb859633d4b2a43ba5479bd03ced82224d7fda6f21d3933d61a3b4e25591204` |
+| xdelta 파일 크기 | 6,794,085 바이트 |
+| xdelta SHA-256 | `611eb897ebdd8c4c37e9d398d346cafa3f55a9025f7b7875a6889a24554fd506` |
 | 적용 결과 크기 | 536,870,912 바이트 |
-| 적용 결과 MD5 | `629dd6d2dd7cc6cce299d3836bb86303` |
-| 적용 결과 SHA-1 | `d5970ce535a2cefb5d6a5a183e590a3a63f148d6` |
+| 적용 결과 MD5 | `03c3b24fe67aa561fdc13f124306c643` |
+| 적용 결과 SHA-1 | `82681bf251cb816f965d617e8807584a75dc48dc` |
 
 원본 게임 파일은 사용자가 직접 준비해야 합니다.
 
@@ -59,7 +59,7 @@ Get-FileHash -Algorithm MD5 -LiteralPath '.\Nobunaga no Yabou 2 (Japan).3ds'
 
 ### 2. xdelta UI로 적용
 
-1. 릴리즈에서 `NobunagaNoYabou2_3DS_KO_v1.0.xdelta`를 받습니다.
+1. 릴리즈에서 `NobunagaNoYabou2_3DS_KO_v1.1.xdelta`를 받습니다.
 2. xdelta3 패치를 지원하는 도구에서 **Apply Patch** 기능을 엽니다.
 3. **Patch**에는 xdelta 파일을, **Source File**에는 해시가 일치하는 원본 `.3ds`를 선택합니다.
 4. **Output File**에는 새 파일 이름을 지정합니다(예: `Nobunaga no Yabou 2 (Korean).3ds`).
@@ -69,13 +69,13 @@ xdelta는 호환성을 위해 압축 없이(`-0 -S none`) 만들었습니다. xd
 ### 명령줄로 적용
 
 ```powershell
-.\xdelta3.exe -d -B 536870912 -s '.\Nobunaga no Yabou 2 (Japan).3ds' '.\NobunagaNoYabou2_3DS_KO_v1.0.xdelta' '.\Nobunaga no Yabou 2 (Korean).3ds'
+.\xdelta3.exe -d -B 536870912 -s '.\Nobunaga no Yabou 2 (Japan).3ds' '.\NobunagaNoYabou2_3DS_KO_v1.1.xdelta' '.\Nobunaga no Yabou 2 (Korean).3ds'
 ```
 
 ### 3. 실행
 
 - 결과 `.3ds`를 Azahar 등 3DS 에뮬레이터에서 실행합니다. 데이터는 복호화(NoCrypto) 상태로 다시 묶었습니다.
-- 실기에서는 CFW 환경에서 실행하거나 CIA로 변환해 설치합니다(실기 동작은 확인하지 못했습니다).
+- 실기에서는 CFW 환경에서 실행하거나 CIA로 변환해 설치합니다(v1.1에서 실기용 롬 구성을 바로잡았습니다).
 - 원본판에서 만든 에뮬레이터 상태저장은 쓰지 마세요.
 
 ## 스크린샷
@@ -90,7 +90,7 @@ xdelta는 호환성을 위해 압축 없이(`-0 -S none`) 만들었습니다. xd
 ## 알려진 한계
 
 - Azahar(에뮬레이터)에서 명령 메뉴, 전투와 성 함락, 역사 이벤트 55개, 천하통일 엔딩과 스태프 롤을 확인했습니다. 일부는 치트로 진행했고, 모든 시나리오를 처음부터 끝까지 플레이하지는 않았습니다.
-- 3DS 실기에서는 확인하지 못했습니다.
+- v1.1에서 실기가 요구하는 롬 구성을 바로잡았습니다. 실기 실행은 직접 확인하지 못했습니다.
 - 타이틀 로고는 원본을 두고 한글 자막만 덧붙였습니다.
 - 스태프 이름은 한자의 일반적인 읽기로 옮겨 실제 읽기와 다를 수 있습니다.
 
