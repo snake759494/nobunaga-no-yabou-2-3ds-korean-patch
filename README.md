@@ -8,13 +8,13 @@
 - **로고·영상:** 타이틀 로고와 오프닝 동영상은 원본을 가리지 않고 작은 한글 자막만 넣었습니다.
 - **한글 입력:** 신무장·신가보 이름을 한글로 입력할 수 있습니다.
 
-고유 문장 7,011개와 메뉴·시스템 문자열 약 2,500개를 모두 직접 번역했습니다. 현재 배포판은 **v1.1 (2026-12-05)**입니다.
+고유 문장 7,011개와 메뉴·시스템 문자열 약 2,500개를 모두 직접 번역했습니다. 현재 배포판은 **v1.2 (2026-12-05)**입니다.
 
 [패치 다운로드](https://github.com/snake759494/nobunaga-no-yabou-2-3ds-korean-patch/releases/latest) · [기술 설명](docs/TECHNICAL.md) · [재빌드](docs/BUILD.md) · [변경 기록](CHANGELOG.md) · [권리 안내](RIGHTS.md)
 
 ![타이틀](docs/images/01_title.png)
 
-릴리즈에 첨부한 파일은 한글패치 **NobunagaNoYabou2_3DS_KO_v1.1.xdelta** 하나입니다.
+릴리즈에 첨부한 파일은 한글패치 **NobunagaNoYabou2_3DS_KO_v1.2.xdelta** 하나입니다.
 
 저장소에는 제작 소스와 한국어 번역만 공개합니다. 다음 파일은 넣지 않았습니다.
 - 원본 `.3ds`와 패치를 적용한 `.3ds`
@@ -39,11 +39,11 @@ GitHub가 자동으로 만드는 Source code ZIP/TAR는 저장소 소스를 압�
 | **원본 MD5** | `99aa4e9e2d7881b3fa6b99bfc51505c9` |
 | 원본 크기 | 536,870,912 바이트 |
 | 원본 SHA-1 | `ace5136fd0dc175a116c3a285aa4c1669e4dab15` |
-| xdelta 파일 크기 | 6,794,085 바이트 |
-| xdelta SHA-256 | `611eb897ebdd8c4c37e9d398d346cafa3f55a9025f7b7875a6889a24554fd506` |
+| xdelta 파일 크기 | 6,504,936 바이트 |
+| xdelta SHA-256 | `ea0d9bda854c1f28e103d0a7a81dec66d0daf627baa6fa6a8912c3298ed96b38` |
 | 적용 결과 크기 | 536,870,912 바이트 |
-| 적용 결과 MD5 | `03c3b24fe67aa561fdc13f124306c643` |
-| 적용 결과 SHA-1 | `82681bf251cb816f965d617e8807584a75dc48dc` |
+| 적용 결과 MD5 | `1ea969e41db7286c086d7ae10c7feefe` |
+| 적용 결과 SHA-1 | `618cd1285d60b86dbc72505a55490c229792c1d9` |
 
 원본 게임 파일은 사용자가 직접 준비해야 합니다.
 
@@ -59,7 +59,7 @@ Get-FileHash -Algorithm MD5 -LiteralPath '.\Nobunaga no Yabou 2 (Japan).3ds'
 
 ### 2. xdelta UI로 적용
 
-1. 릴리즈에서 `NobunagaNoYabou2_3DS_KO_v1.1.xdelta`를 받습니다.
+1. 릴리즈에서 `NobunagaNoYabou2_3DS_KO_v1.2.xdelta`를 받습니다.
 2. xdelta3 패치를 지원하는 도구에서 **Apply Patch** 기능을 엽니다.
 3. **Patch**에는 xdelta 파일을, **Source File**에는 해시가 일치하는 원본 `.3ds`를 선택합니다.
 4. **Output File**에는 새 파일 이름을 지정합니다(예: `Nobunaga no Yabou 2 (Korean).3ds`).
@@ -69,7 +69,7 @@ xdelta는 호환성을 위해 압축 없이(`-0 -S none`) 만들었습니다. xd
 ### 명령줄로 적용
 
 ```powershell
-.\xdelta3.exe -d -B 536870912 -s '.\Nobunaga no Yabou 2 (Japan).3ds' '.\NobunagaNoYabou2_3DS_KO_v1.1.xdelta' '.\Nobunaga no Yabou 2 (Korean).3ds'
+.\xdelta3.exe -d -B 536870912 -s '.\Nobunaga no Yabou 2 (Japan).3ds' '.\NobunagaNoYabou2_3DS_KO_v1.2.xdelta' '.\Nobunaga no Yabou 2 (Korean).3ds'
 ```
 
 ### 3. 실행

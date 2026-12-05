@@ -89,7 +89,7 @@ def message():
                     else: m+=enc_seg(M0.get(v,''))
                     continue
                 if ((si==33 and (si,i) not in bios) or (si==63 and 90<=i<=98)) and (key in TR or '<문63090><문63093>'==key):   # 게임이 자동 줄바꿈하는 조합문
-                    m+=enc_seg(TR.get(key,'<문63090> <문63093>').replace('|',' ')); continue
+                    m+=enc_seg(TR.get(key,'<문63090> <문63093>').replace('|',LF)); continue
                 if key in FX or (key in TR and (si,i) not in bios and '|' in hard(TR[key].replace('|',' '),v)):
                     t=FX[key] if key in FX else hard(TR[key].replace('|',' '),v); L=[]
                     for q in t.split('|'): L+=wrap(q,WW)

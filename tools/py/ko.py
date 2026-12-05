@@ -523,6 +523,75 @@ c2:
  cmp r3,#0
  bne c2
  pop {r2,r3,pc}
+wrp:
+ push {r4,r5,r6,r7,lr}
+ mov r4,r0
+ ldr r0,=0x4cecf8
+ mov r1,#0x100
+ ldr r12,=0x2a7e40
+ blx r12
+ ldr r0,=0x4cecf8
+ mov r1,#0
+ mov r2,#0
+ mvn r6,#0
+w1:
+ ldrb r5,[r4],#1
+ cmp r5,#0
+ beq wd
+ cmp r1,#0xfa
+ bge wd
+ cmp r5,#0x0a
+ bne w2
+ strb r5,[r0,r1]
+ add r1,r1,#1
+ mov r2,#0
+ mvn r6,#0
+ b w1
+w2:
+ cmp r5,#0x20
+ bne w3
+ cmp r2,#0
+ beq w1
+ mov r6,r1
+ b w4
+w3:
+ cmp r5,#0x81
+ blo w4
+ cmp r5,#0xa0
+ blo w5
+ cmp r5,#0xe0
+ blo w4
+w5:
+ strb r5,[r0,r1]
+ add r1,r1,#1
+ add r2,r2,#1
+ ldrb r5,[r4],#1
+ cmp r5,#0
+ beq wd
+w4:
+ strb r5,[r0,r1]
+ add r1,r1,#1
+ add r2,r2,#1
+ cmp r2,#36
+ ble w1
+ cmp r6,#0
+ blt w6
+ mov r7,#0x0a
+ strb r7,[r0,r6]
+ sub r2,r1,r6
+ sub r2,r2,#1
+ mvn r6,#0
+ b w1
+w6:
+ mov r7,#0x0a
+ strb r7,[r0,r1]
+ add r1,r1,#1
+ mov r2,#0
+ b w1
+wd:
+ mov r7,#0
+ strb r7,[r0,r1]
+ pop {r4,r5,r6,r7,pc}
  .ltorg
 '''
 TRC="""
@@ -567,7 +636,7 @@ def hook(code):
         v=int(m.group(2),0)
         if v not in lits: lits.append(v)
         return f'ldr {m.group(1)},lit{lits.index(v)}'
-    src=re.sub(r'ldr (\w+),=(\w+)',f,src).replace(' .ltorg','\n'.join(f'lit{i}:\n .word {v}' for i,v in enumerate(lits))+''.join(chr(10)+' b '+x for x in('hook2','adv12','adv6','gw1','gw2','clip','tlen','hcen','nsp')))
+    src=re.sub(r'ldr (\w+),=(\w+)',f,src).replace(' .ltorg','\n'.join(f'lit{i}:\n .word {v}' for i,v in enumerate(lits))+''.join(chr(10)+' b '+x for x in('hook2','adv12','adv6','gw1','gw2','clip','tlen','hcen','nsp','wrp')))
     b,n=ks.asm(src,HK); b=bytes(b)
     assert len(b)<0xc00,len(b)
     code[HK-0x100000:HK-0x100000+len(b)]=b
@@ -576,7 +645,7 @@ def hook(code):
     def put(a,s):
         x=bytes(ks.asm(s,a)[0]); code[a-0x100000:a-0x100000+len(x)]=x
     sp=mk-17*4; [put(a,f'bl #{sp:#x}') for a in(0x28f970,0x28fa4c,0x3a0774,0x3a7c30,0x3a8238)] # 무장·공주·등록 무장의 성과 이름 사이 공백
-    J=HK+len(b)-36; put(0x191468,f'bl #{J+32:#x}'); put(0x27d048,'mov r1,#0x32'); put(0x27d078,'mov r1,#0x32'); put(0x1bf398,'mov r2,#0x66'); put(0x29014c,f'bl #{J+28:#x}'); put(0x290150,'add r0,sb,r0'); put(0x2a4c44,f'b #{J+24:#x}'); put(0x2a4cdc,f'bl #{J:#x}')
+    J=HK+len(b)-40; put(0x26615c,f'b #{J+36:#x}'); put(0x191468,f'bl #{J+32:#x}'); put(0x27d048,'mov r1,#0x32'); put(0x27d078,'mov r1,#0x32'); put(0x1bf398,'mov r2,#0x66'); put(0x29014c,f'bl #{J+28:#x}'); put(0x290150,'add r0,sb,r0'); put(0x2a4c44,f'b #{J+24:#x}'); put(0x2a4cdc,f'bl #{J:#x}')
     for a,j in((0x2a4dd0,1),(0x2a4e90,2),(0x2a4db8,3),(0x2a4e7c,3),(0x2a4df0,4),(0x2a4e98,4),(0x2a6e1c,5)): put(a,f'bl #{J+4*j:#x}')
     put(0x117de4,f'bl #{HK:#x}')
     put(0x29dbe4,f'b #{mk:#x}')
