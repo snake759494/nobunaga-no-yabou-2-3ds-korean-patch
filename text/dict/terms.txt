@@ -35,8 +35,8 @@ b85e84fb555468	야마시로
 a241b00eaecf62	이세
 5cc35eaa9bdf2b	시마
 26314dbde1181d	오미
-9de32a83c31556	기타오미
-0fe6646ed0b20d	미나미오미
+9de32a83c31556	북오미
+0fe6646ed0b20d	남오미
 0e4980363c58ab	에치젠
 eded3402cd23ed	가가
 5a1db156db34a3	노토
@@ -44,8 +44,8 @@ eded3402cd23ed	가가
 7d6faeed59c3d0	에치고
 cadc5752c9cd15	사도
 ae5f7fcc654a78	히다
-f2114286892a1a	기타시나노
-f75a8a14f89a39	미나미시나노
+f2114286892a1a	북시나노
+f75a8a14f89a39	남시나노
 a50c25d4d08207	시나노
 b5050ac18ec3bd	가이
 10ffae0e036fac	미노

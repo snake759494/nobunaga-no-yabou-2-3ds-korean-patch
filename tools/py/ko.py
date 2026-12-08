@@ -266,7 +266,35 @@ h2p:
  cmp r7,r1
  moveq r9,#96
  beq h2m
+ ldr r1,=0x283654
+ cmp r7,r1
+ moveq r9,#124
+ beq h2m
+ ldr r1,=0x267c64
+ cmp r7,r1
+ moveq r9,#48
+ beq h2m
+ ldr r1,=0x1b6834
+ cmp r7,r1
+ bne h2r
+ mov r9,#108
+ ldr r1,=0x1b6808
+ cmp r6,r1
+ moveq r9,#66
+ b h2m
 h2r:
+ ldr r0,=0x1d876c
+ cmp r6,r0
+ moveq r9,#110
+ beq h2m
+ ldr r0,=0x1d8814
+ cmp r6,r0
+ moveq r9,#110
+ beq h2m
+ ldr r0,=0x18ea94
+ cmp r6,r0
+ moveq r9,#96
+ beq h2m
  ldr r0,=0x26f5a8
  cmp r6,r0
  moveq r9,#97
@@ -345,7 +373,7 @@ h2e:
  cmp r2,r9
  ble h2x
  add r0,r2,r2,lsl #1
- rsb r1,r9,r9,lsl #3
+ add r1,r9,r9,lsl #3
  cmp r1,r0,lsl #1
  blt h2x
  b h2w
@@ -600,9 +628,11 @@ TRC="""
  ldr r5,[r4]
  add r5,r5,#1
  str r5,[r4]
- and r5,r5,#0xff
+ and r5,r5,#0x3f
+ mov r0,#0x640
+ mul r1,r5,r0
  add r4,r4,#0x100
- add r4,r4,r5,lsl #8
+ add r4,r4,r1
  mov r3,#0
 tr1:
  ldrb r0,[r2,r3]
@@ -611,14 +641,13 @@ tr1:
  cmp r3,#32
  blt tr1
  add r4,r4,#32
- add r2,sp,#0x480
- add r2,r2,#24
+ mov r2,sp
  mov r3,#0
 tr2:
  ldr r0,[r2,r3]
  str r0,[r4,r3]
  add r3,r3,#4
- cmp r3,#224
+ cmp r3,#0x600
  blt tr2
  pop {r0,r1,r2,r3,r4,r5}
 """
@@ -647,6 +676,9 @@ def hook(code):
     sp=mk-17*4; [put(a,f'bl #{sp:#x}') for a in(0x28f970,0x28fa4c,0x3a0774,0x3a7c30,0x3a8238)] # 무장·공주·등록 무장의 성과 이름 사이 공백
     J=HK+len(b)-40; put(0x26615c,f'b #{J+36:#x}'); put(0x191468,f'bl #{J+32:#x}'); put(0x27d048,'mov r1,#0x32'); put(0x27d078,'mov r1,#0x32'); put(0x1bf398,'mov r2,#0x66'); put(0x29014c,f'bl #{J+28:#x}'); put(0x290150,'add r0,sb,r0'); put(0x2a4c44,f'b #{J+24:#x}'); put(0x2a4cdc,f'bl #{J:#x}')
     for a,j in((0x2a4dd0,1),(0x2a4e90,2),(0x2a4db8,3),(0x2a4e7c,3),(0x2a4df0,4),(0x2a4e98,4),(0x2a6e1c,5)): put(a,f'bl #{J+4*j:#x}')
+    put(0x1bd124,'cmp r0,#0x9b'); put(0x1bd12c,'blge #0x28f984')   # 띠 뒤에 숨은 '나라 성' 표시: 이름이 길어 문장(가문 문양) 쪽으로 삐져나오면 그리지 않는다
+    put(0x28341c,'cmp r0,#0x100'); put(0x283534,'cmp r0,#0x100')   # 상단 성·가문 띠: 긴 이름도 문장(%s %s) 위치 그대로, 폭은 hook2가 줄인다
+    put(0x25a048,'sub sp,sp,#0x5c'); put(0x25a160,'add sp,sp,#0x5c')   # 파견 이동지: 나라+성 이름이 20바이트 스택 칸을 넘쳐 멈추던 것
     put(0x117de4,f'bl #{HK:#x}')
     put(0x29dbe4,f'b #{mk:#x}')
     put(0x249bf0,f'bl #{mk+12:#x}')   # 전투 화면 부대장 이름(16바이트 칸)
