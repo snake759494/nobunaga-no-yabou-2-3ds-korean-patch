@@ -1,17 +1,17 @@
 {
- "version": "v1.3",
- "date": "2026-12-08",
+ "version": "v1.4",
+ "date": "2026-12-12",
  "game": "Nobunaga no Yabou 2 (Japan) / 0004000000170900 / 3DS (.3ds)",
- "asset": "NobunagaNoYabou2_3DS_KO_v1.3.xdelta",
- "asset_size": 6742962,
- "asset_sha256": "d93ad2e09e2bc4e9e345a2afd8f468686cb9ac965474df49641e416e9b9e6b86",
+ "asset": "NobunagaNoYabou2_3DS_KO_v1.4.xdelta",
+ "asset_size": 6836195,
+ "asset_sha256": "481968bb4344b1cee0e60ff1fee6c6f3141cdb86f78d4fe996e1d10c58dcd272",
  "xdelta_options": "xdelta3 -e -0 -S none (no compression)",
  "source_size": 536870912,
  "source_md5": "99aa4e9e2d7881b3fa6b99bfc51505c9",
  "source_sha1": "ace5136fd0dc175a116c3a285aa4c1669e4dab15",
  "source_sha256": "194e864ac7e13d450eba4e1a22340736c8c92ee5562da82d3f745658b85520d4",
  "output_size": 536870912,
- "output_md5": "a292ff9f4540169d37b1248282c8a452",
- "output_sha1": "e1a06e95f3ae490d41b3995ec625163c3b726522",
- "output_sha256": "f9e9cf88a5b3eb40fcbb7868681cb8513ed27192904c6120751375e1f8ab9180"
+ "output_md5": "b2f4f2cbe237ee5a8e0be83ebec2f1b8",
+ "output_sha1": "cdcb771e2a190f17176ca777f44d655736aede7a",
+ "output_sha256": "088ee74f771757bbbbc2f01a0f97ba0fe99391745f61d71a3b77903300284519"
 }

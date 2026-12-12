@@ -266,6 +266,10 @@ h2p:
  cmp r7,r1
  moveq r9,#96
  beq h2m
+ ldr r1,=0x1e9590
+ cmp r7,r1
+ moveq r9,#96
+ beq h2m
  ldr r1,=0x283654
  cmp r7,r1
  moveq r9,#124
@@ -285,15 +289,23 @@ h2p:
 h2r:
  ldr r0,=0x1d876c
  cmp r6,r0
- moveq r9,#110
+ moveq r9,#90
  beq h2m
  ldr r0,=0x1d8814
  cmp r6,r0
- moveq r9,#110
+ moveq r9,#90
  beq h2m
  ldr r0,=0x18ea94
  cmp r6,r0
  moveq r9,#96
+ beq h2m
+ ldr r0,=0x1bd0fc
+ cmp r6,r0
+ moveq r9,#72
+ beq h2m
+ ldr r0,=0x244b3c
+ cmp r6,r0
+ moveq r9,#90
  beq h2m
  ldr r0,=0x26f5a8
  cmp r6,r0
