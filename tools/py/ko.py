@@ -287,6 +287,21 @@ h2p:
  moveq r9,#66
  b h2m
 h2r:
+ ldr r0,=0x24c118
+ cmp r6,r0
+ bne h2v
+ mov r1,#0
+h2y:
+ ldrb r3,[r4,r1]
+ cmp r3,#0
+ beq h2x
+ add r1,r1,#1
+ cmp r1,#10
+ bne h2y
+ mov r3,#0
+ strb r3,[r4,r1]
+ b h2x
+h2v:
  ldr r0,=0x1d876c
  cmp r6,r0
  moveq r9,#90
@@ -299,9 +314,13 @@ h2r:
  cmp r6,r0
  moveq r9,#96
  beq h2m
+ ldr r0,=0x1bd0bc
+ cmp r6,r0
+ ldrbeq r9,[r5,#12]
+ beq h2m
  ldr r0,=0x1bd0fc
  cmp r6,r0
- moveq r9,#72
+ ldrbeq r9,[r5,#13]
  beq h2m
  ldr r0,=0x244b3c
  cmp r6,r0
@@ -632,6 +651,46 @@ wd:
  mov r7,#0
  strb r7,[r0,r1]
  pop {r4,r5,r6,r7,pc}
+ctr:
+ push {r0,r1,r2,r3,r4,r5,r6,lr}
+ ldr r0,[sp,#0x2c]
+ mov r1,#0
+ ldr r12,=0x286be8
+ blx r12
+ bl tlen
+ mov r4,r0
+ mov r0,r7
+ bl tlen
+ mov r5,r0
+ add r4,r4,r5
+ add r3,r5,r5,lsl #1
+ lsl r3,r3,#1
+ cmp r4,#16
+ movls r1,#255
+ movls r2,#255
+ addls r3,r3,#0x5f
+ bls ct2
+ mov r0,#102
+ mul r2,r5,r0
+ mov r1,#0
+ct1:
+ subs r2,r2,r4
+ addpl r1,r1,#1
+ bpl ct1
+ rsb r2,r1,#102
+ add r3,r1,#0x59
+ct2:
+ ldr r0,=ST
+ strb r1,[r0,#12]
+ strb r2,[r0,#13]
+ strb r3,[r0,#14]
+ pop {r0,r1,r2,r3,r4,r5,r6,lr}
+ ldr r12,=0x28f984
+ bx r12
+ctx:
+ ldr r0,=ST
+ ldrb r0,[r0,#14]
+ bx lr
  .ltorg
 '''
 TRC="""
@@ -677,7 +736,7 @@ def hook(code):
         v=int(m.group(2),0)
         if v not in lits: lits.append(v)
         return f'ldr {m.group(1)},lit{lits.index(v)}'
-    src=re.sub(r'ldr (\w+),=(\w+)',f,src).replace(' .ltorg','\n'.join(f'lit{i}:\n .word {v}' for i,v in enumerate(lits))+''.join(chr(10)+' b '+x for x in('hook2','adv12','adv6','gw1','gw2','clip','tlen','hcen','nsp','wrp')))
+    src=re.sub(r'ldr (\w+),=(\w+)',f,src).replace(' .ltorg','\n'.join(f'lit{i}:\n .word {v}' for i,v in enumerate(lits))+''.join(chr(10)+' b '+x for x in('ctr','ctx','hook2','adv12','adv6','gw1','gw2','clip','tlen','hcen','nsp','wrp')))
     b,n=ks.asm(src,HK); b=bytes(b)
     assert len(b)<0xc00,len(b)
     code[HK-0x100000:HK-0x100000+len(b)]=b
@@ -689,6 +748,7 @@ def hook(code):
     J=HK+len(b)-40; put(0x26615c,f'b #{J+36:#x}'); put(0x191468,f'bl #{J+32:#x}'); put(0x27d048,'mov r1,#0x32'); put(0x27d078,'mov r1,#0x32'); put(0x1bf398,'mov r2,#0x66'); put(0x29014c,f'bl #{J+28:#x}'); put(0x290150,'add r0,sb,r0'); put(0x2a4c44,f'b #{J+24:#x}'); put(0x2a4cdc,f'bl #{J:#x}')
     for a,j in((0x2a4dd0,1),(0x2a4e90,2),(0x2a4db8,3),(0x2a4e7c,3),(0x2a4df0,4),(0x2a4e98,4),(0x2a6e1c,5)): put(a,f'bl #{J+4*j:#x}')
     put(0x1bd124,'cmp r0,#0x9b'); put(0x1bd12c,'blge #0x28f984')   # 띠 뒤에 숨은 '나라 성' 표시: 이름이 길어 문장(가문 문양) 쪽으로 삐져나오면 그리지 않는다
+    put(0x1bd0b8,f'bl #{J-8:#x}'); put(0x1bd0e0,f'bl #{J-4:#x}')   # 상단 첫 줄 '나라 성'
     put(0x28341c,'cmp r0,#0x100'); put(0x283534,'cmp r0,#0x100')   # 상단 성·가문 띠: 긴 이름도 문장(%s %s) 위치 그대로, 폭은 hook2가 줄인다
     put(0x25a048,'sub sp,sp,#0x5c'); put(0x25a160,'add sp,sp,#0x5c')   # 파견 이동지: 나라+성 이름이 20바이트 스택 칸을 넘쳐 멈추던 것
     put(0x117de4,f'bl #{HK:#x}')
